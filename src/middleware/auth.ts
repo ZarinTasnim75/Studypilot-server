@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express"; 
 import { fromNodeHeaders } from "better-auth/node";
-import { auth } from "../lib/auth.js"; 
+import { auth } from "../lib/auth"; 
 
 // Extend Express Request interface to include session user
 declare global {
