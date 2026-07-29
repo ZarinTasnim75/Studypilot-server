@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { db, auth } from '../lib/auth';
+import { db, auth } from '../lib/auth.js';
 import { fromNodeHeaders } from 'better-auth/node';
 import { ObjectId } from 'mongodb';
 const router = Router();

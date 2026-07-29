@@ -1,11 +1,11 @@
 import 'dotenv/config'; 
 import express from "express";
 import cors from "cors";
-import enrollmentRouter from './routes/enrollment';
+import enrollmentRouter from './routes/enrollment.js';
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth";
-import userRouter from './routes/user';
-import aiRouter from './routes/ai';
+import { auth } from "./lib/auth.js";
+import userRouter from './routes/user.js';
+import aiRouter from './routes/ai.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
