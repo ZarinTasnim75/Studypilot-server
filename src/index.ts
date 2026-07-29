@@ -31,6 +31,10 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "OK", message: "Server is running smoothly" });
 });
 
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "StudyPilot API is running 🚀" });
+});
+
 app.listen(PORT, () => {
   console.log(`🚀 Express Auth Server running on http://localhost:${PORT}`);
 });
