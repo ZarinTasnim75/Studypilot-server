@@ -1,6 +1,7 @@
 import "dotenv/config"; 
 import express from "express";
 import cors from "cors";
+import enrollmentRouter from './routes/enrollment.js';
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 
@@ -16,10 +17,11 @@ app.use(
   })
 );
 
-// Modern Express syntax: use *path instead of bare *
 app.all("/api/auth/*path", toNodeHandler(auth));
 
 app.use(express.json());
+
+app.use('/api/enrollments', enrollmentRouter);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "OK", message: "Server is running smoothly" });

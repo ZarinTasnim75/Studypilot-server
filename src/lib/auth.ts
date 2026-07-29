@@ -4,7 +4,7 @@ import { MongoClient } from "mongodb";
 
 // Connect to MongoDB
 const client = new MongoClient(process.env.MONGODB_URI || "mongodb://localhost:27017/studypilot");
-const db = client.db();
+export const db = client.db();
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
