@@ -1,10 +1,11 @@
-import "dotenv/config"; 
+import 'dotenv/config'; 
 import express from "express";
 import cors from "cors";
 import enrollmentRouter from './routes/enrollment';
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 import userRouter from './routes/user';
+import aiRouter from './routes/ai';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -24,6 +25,7 @@ app.use(express.json());
 
 app.use('/api/enrollments', enrollmentRouter);
 app.use('/api/users', userRouter);
+app.use('/api/ai', aiRouter);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "OK", message: "Server is running smoothly" });
