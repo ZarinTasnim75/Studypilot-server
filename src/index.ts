@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+    origin: process.env.CLIENT_URL || "https://studypilot-client-orpin.vercel.app",
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
@@ -20,7 +20,7 @@ app.use(
 );
 
 app.all("/api/auth/*path", toNodeHandler(auth));
-
+app.set('trust proxy', 1);
 app.use(express.json());
 
 app.use('/api/enrollments', enrollmentRouter);
