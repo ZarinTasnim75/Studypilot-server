@@ -39,7 +39,6 @@ router.post('/', async (req: Request, res: Response) => {
       createdAt: new Date(),
     };
 
-    // 4. Save directly into MongoDB 'enrollments' collection
     const result = await db.collection('enrollments').insertOne(enrollmentDoc);
 
     return res.status(201).json({
@@ -52,50 +51,7 @@ router.post('/', async (req: Request, res: Response) => {
   }
 });
 
-router.post('/', async (req: Request, res: Response) => {
-  try {
-    const session = await auth.api.getSession({
-      headers: fromNodeHeaders(req.headers),
-    });
 
-    if (!session || !session.user) {
-      return res.status(401).json({ error: 'Unauthorized. Please sign in.' });
-    }
-
-    const { resourceId, resourceTitle, totalPrice, institute, age, wantsHardcopy, address } = req.body;
-
-    if (!resourceId || !institute || !age) {
-      return res.status(400).json({ error: 'Missing required enrollment fields.' });
-    }
-
-    const enrollmentDoc = {
-      userId: session.user.id,
-      userName: session.user.name,
-      userEmail: session.user.email,
-      resourceId,
-      resourceTitle,
-      totalPrice: Number(totalPrice),
-      institute,
-      age: Number(age),
-      wantsHardcopy: Boolean(wantsHardcopy),
-      address: wantsHardcopy ? address : (address || ''),
-      status: 'pending',
-      createdAt: new Date(),
-    };
-
-    const result = await db.collection('enrollments').insertOne(enrollmentDoc);
-
-    return res.status(201).json({
-      message: 'Enrollment created successfully!',
-      enrollmentId: result.insertedId,
-    });
-  } catch (error) {
-    console.error('Error saving enrollment:', error);
-    return res.status(500).json({ error: 'Internal server error' });
-  }
-});
-
-// 2. GET: Fetch enrollments belonging ONLY to logged-in user
 router.get('/', async (req: Request, res: Response) => {
   try {
     const session = await auth.api.getSession({
@@ -119,7 +75,6 @@ router.get('/', async (req: Request, res: Response) => {
   }
 });
 
-// 3. DELETE: Remove an enrollment by ID
 router.delete('/:id', async (req: Request, res: Response) => {
   try {
     const session = await auth.api.getSession({
@@ -132,9 +87,13 @@ router.delete('/:id', async (req: Request, res: Response) => {
 
     const { id } = req.params;
 
+    if (typeof id !== 'string' || !ObjectId.isValid(id)) {
+      return res.status(400).json({ error: 'Invalid enrollment ID.' });
+    }
+
     const result = await db.collection('enrollments').deleteOne({
       _id: new ObjectId(id),
-      userId: session.user.id, // Ensures a user can only delete their own item
+      userId: session.user.id,
     });
 
     if (result.deletedCount === 0) {
@@ -147,5 +106,4 @@ router.delete('/:id', async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'Internal server error' });
   }
 });
-
 export default router;
